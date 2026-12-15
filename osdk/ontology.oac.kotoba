@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-ransomwatch
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.ransomwatchincidentontology.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-ransomwatch")
+  (:iri-base "https://itonami.cloud/ns/ransomwatch-incident-ontology#")
+
+  (class :ransomwatch-incident-ontology/RansomIncident
+    (:extends [:kotoba/Resource])
+    (:implements [:ransomwatch-incident-ontology/DomainGovernedArtifact])
+    (:primary-key :ransomwatch-incident-ontology/entityId)
+    (:required [:ransomwatch-incident-ontology/entityId :ransomwatch-incident-ontology/incidentCode :ransomwatch-incident-ontology/detectedAt :ransomwatch-incident-ontology/severityLevel :ransomwatch-incident-ontology/isContained :ransomwatch-incident-ontology/ransomDemandAmount])
+    (:invariant "An incident cannot transition to contained state unless all linked AffectedAssets have been marked contained.")
+    (:meaning "Enforces state transitions on RansomIncident from detection through containment to closure."))
+
+  (class :ransomwatch-incident-ontology/AffectedAsset
+    (:extends [:kotoba/Resource])
+    (:implements [:ransomwatch-incident-ontology/DomainGovernedArtifact])
+    (:primary-key :ransomwatch-incident-ontology/entityId)
+    (:required [:ransomwatch-incident-ontology/entityId :ransomwatch-incident-ontology/assetHostname :ransomwatch-incident-ontology/assetIpRange :ransomwatch-incident-ontology/environmentTier :ransomwatch-incident-ontology/lastPatchedAt :ransomwatch-incident-ontology/isDecommissioned])
+    (:invariant "attributionConfidence must be >= 0.75 before a ThreatActor link is committed to a RansomIncident.")
+    (:meaning "Validates that ThreatActor attribution confidence meets minimum threshold before linking to an incident."))
+
+  (class :ransomwatch-incident-ontology/ThreatActor
+    (:extends [:kotoba/Resource])
+    (:implements [:ransomwatch-incident-ontology/DomainGovernedArtifact])
+    (:primary-key :ransomwatch-incident-ontology/entityId)
+    (:required [:ransomwatch-incident-ontology/entityId :ransomwatch-incident-ontology/actorAlias :ransomwatch-incident-ontology/originRegion :ransomwatch-incident-ontology/firstObservedAt :ransomwatch-incident-ontology/attributionConfidence :ransomwatch-incident-ontology/isActive])
+    (:invariant "severityLevel of the triggering RansomIncident must be >= the playbook's required minimum severity.")
+    (:meaning "Ensures a MitigationPlaybook is only activated when the incident severity meets the playbook's minimum trigger threshold."))
+
+  (class :ransomwatch-incident-ontology/MitigationPlaybook
+    (:extends [:kotoba/Resource])
+    (:implements [:ransomwatch-incident-ontology/DomainGovernedArtifact])
+    (:primary-key :ransomwatch-incident-ontology/entityId)
+    (:required [:ransomwatch-incident-ontology/entityId :ransomwatch-incident-ontology/playbookTitle :ransomwatch-incident-ontology/procedureCount :ransomwatch-incident-ontology/lastRevisedAt :ransomwatch-incident-ontology/isAutomated :ransomwatch-incident-ontology/estimatedRecoveryHours])
+    (:invariant "No two DetectionSignals may share the same signalSource and signalType within a 5-minute window for the same incident.")
+    (:meaning "Prevents duplicate DetectionSignal records from inflating incident correlation metrics."))
+
+  (class :ransomwatch-incident-ontology/DetectionSignal
+    (:extends [:kotoba/Resource])
+    (:implements [:ransomwatch-incident-ontology/DomainGovernedArtifact])
+    (:primary-key :ransomwatch-incident-ontology/entityId)
+    (:required [:ransomwatch-incident-ontology/entityId :ransomwatch-incident-ontology/signalSource :ransomwatch-incident-ontology/signalType :ransomwatch-incident-ontology/emittedAt :ransomwatch-incident-ontology/confidenceScore :ransomwatch-incident-ontology/isFalsePositive])
+    (:invariant "All non-blocking RecoveryCheckpoints linked to a RansomIncident must have isBlocking=false and verificationScore >= 0.9 before closure.")
+    (:meaning "Guarantees that RecoveryCheckpoints are verified in defined order before allowing incident closure."))
+
+  (class :ransomwatch-incident-ontology/RecoveryCheckpoint
+    (:extends [:kotoba/Resource])
+    (:implements [:ransomwatch-incident-ontology/DomainGovernedArtifact])
+    (:primary-key :ransomwatch-incident-ontology/entityId)
+    (:required [:ransomwatch-incident-ontology/entityId :ransomwatch-incident-ontology/checkpointName :ransomwatch-incident-ontology/verifiedAt :ransomwatch-incident-ontology/verificationScore :ransomwatch-incident-ontology/isBlocking :ransomwatch-incident-ontology/responsibleTeam])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A milestone in the recovery process verifying that an affected asset has been restored to operational state."))
+
+  (relation :ransomwatch-incident-ontology/incidentAffectsAsset
+    (:from :ransomwatch-incident-ontology/RansomIncident)
+    (:to :ransomwatch-incident-ontology/AffectedAsset)
+    (:foreign-key :ransomwatch-incident-ontology/entityId))
+
+  (relation :ransomwatch-incident-ontology/incidentAttributedToActor
+    (:from :ransomwatch-incident-ontology/RansomIncident)
+    (:to :ransomwatch-incident-ontology/ThreatActor)
+    (:foreign-key :ransomwatch-incident-ontology/entityId))
+
+  (relation :ransomwatch-incident-ontology/incidentTriggersPlaybook
+    (:from :ransomwatch-incident-ontology/RansomIncident)
+    (:to :ransomwatch-incident-ontology/MitigationPlaybook)
+    (:foreign-key :ransomwatch-incident-ontology/entityId))
+
+  (relation :ransomwatch-incident-ontology/signalDetectedInIncident
+    (:from :ransomwatch-incident-ontology/DetectionSignal)
+    (:to :ransomwatch-incident-ontology/RansomIncident)
+    (:foreign-key :ransomwatch-incident-ontology/entityId))
+
+  (relation :ransomwatch-incident-ontology/checkpointBelongsToIncident
+    (:from :ransomwatch-incident-ontology/RecoveryCheckpoint)
+    (:to :ransomwatch-incident-ontology/RansomIncident)
+    (:foreign-key :ransomwatch-incident-ontology/entityId))
+
+  (action :ransomwatch-incident-ontology/declare-ransom-incident
+    (:target :ransomwatch-incident-ontology/RansomIncident)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new RansomIncident record when a ransomware event is confirmed, setting initial severity and detection timestamp."))
+
+  (action :ransomwatch-incident-ontology/escalate-incident-severity
+    (:target :ransomwatch-incident-ontology/RansomIncident)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Increases the severityLevel of an existing RansomIncident and optionally notifies relevant response teams."))
+
+  (action :ransomwatch-incident-ontology/contain-affected-asset
+    (:target :ransomwatch-incident-ontology/AffectedAsset)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks an AffectedAsset as contained by setting isDecommissioned or applying network isolation flags."))
+
+  (action :ransomwatch-incident-ontology/activate-mitigation-playbook
+    (:target :ransomwatch-incident-ontology/MitigationPlaybook)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiates execution of a MitigationPlaybook linked to an active RansomIncident."))
+
+  (action :ransomwatch-incident-ontology/verify-recovery-checkpoint
+    (:target :ransomwatch-incident-ontology/RecoveryCheckpoint)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records verification of a RecoveryCheckpoint by updating verifiedAt and verificationScore."))
+
+  (action :ransomwatch-incident-ontology/flag-false-positive-signal
+    (:target :ransomwatch-incident-ontology/DetectionSignal)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a DetectionSignal as isFalsePositive to remove it from active incident correlation."))
+
+)
