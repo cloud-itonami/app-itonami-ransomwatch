@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-ransomwatch under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,93 +128,24 @@ export const objRansomIncident = defineObject({
   apiName: "RansomIncident",
   displayName: "Ransom Incident",
   pluralDisplayName: "Ransom Incidents",
-  description: "A confirmed ransomware incident affecting one or more assets in the monitored environment.",
+  description: "A confirmed ransomware incident tracked from initial detection through containment and recovery.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    incidentCode: str(),
-    detectedAt: ts(),
+    incidentTitle: str(),
     severityLevel: int(),
+    declaredAt: ts(),
     isContained: bool(),
-    ransomDemandAmount: dbl(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objAffectedAsset = defineObject({
-  apiName: "AffectedAsset",
-  displayName: "Affected Asset",
-  pluralDisplayName: "Affected Assets",
-  description: "A compute, storage, or network asset impacted by a ransomware incident.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    assetHostname: str(),
-    assetIpRange: str(),
-    environmentTier: str(),
-    lastPatchedAt: ts(),
-    isDecommissioned: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objThreatActor = defineObject({
-  apiName: "ThreatActor",
-  displayName: "Threat Actor",
-  pluralDisplayName: "Threat Actors",
-  description: "A known or suspected threat actor group or individual responsible for ransomware activity.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    actorAlias: str(),
-    originRegion: str(),
-    firstObservedAt: ts(),
-    attributionConfidence: dbl(),
-    isActive: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objMitigationPlaybook = defineObject({
-  apiName: "MitigationPlaybook",
-  displayName: "Mitigation Playbook",
-  pluralDisplayName: "Mitigation Playbooks",
-  description: "A documented response procedure for containing and recovering from a ransomware incident.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    playbookTitle: str(),
-    procedureCount: int(),
-    lastRevisedAt: ts(),
-    isAutomated: bool(),
-    estimatedRecoveryHours: dbl(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    estimatedImpactUsd: dbl(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -180,21 +155,102 @@ export const objDetectionSignal = defineObject({
   apiName: "DetectionSignal",
   displayName: "Detection Signal",
   pluralDisplayName: "Detection Signals",
-  description: "A telemetry or log event that triggered or contributed to the identification of a ransomware incident.",
+  description: "A security signal or alert that contributed to or triggered a ransom incident.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     signalSource: str(),
-    signalType: str(),
-    emittedAt: ts(),
+    detectedAt: ts(),
     confidenceScore: dbl(),
     isFalsePositive: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    signalType: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objAffectedAsset = defineObject({
+  apiName: "AffectedAsset",
+  displayName: "Affected Asset",
+  pluralDisplayName: "Affected Assets",
+  description: "A cloud or on-premises asset impacted by a ransomware incident.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    assetName: str(),
+    assetType: str(),
+    isIsolated: bool(),
+    lastKnownHealthyAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objThreatActor = defineObject({
+  apiName: "ThreatActor",
+  displayName: "Threat Actor",
+  pluralDisplayName: "Threat Actors",
+  description: "An identified threat actor or ransomware group associated with an incident.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    actorAlias: str(),
+    attributionConfidence: dbl(),
+    firstObservedAt: ts(),
+    knownTactics: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objMitigationPlaybook = defineObject({
+  apiName: "MitigationPlaybook",
+  displayName: "Mitigation Playbook",
+  pluralDisplayName: "Mitigation Playbooks",
+  description: "A predefined response playbook activated during a ransomware incident.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    playbookName: str(),
+    isActive: bool(),
+    activatedAt: ts(),
+    stepCount: int(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -204,24 +260,50 @@ export const objRecoveryCheckpoint = defineObject({
   apiName: "RecoveryCheckpoint",
   displayName: "Recovery Checkpoint",
   pluralDisplayName: "Recovery Checkpoints",
-  description: "A milestone in the recovery process verifying that an affected asset has been restored to operational state.",
+  description: "A verified recovery milestone confirming restoration progress for an affected asset or incident.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    checkpointName: str(),
+    checkpointLabel: str(),
+    isVerified: bool(),
     verifiedAt: ts(),
-    verificationScore: dbl(),
-    isBlocking: bool(),
-    responsibleTeam: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    dataIntegrityScore: dbl(),
+    restorationProgressPct: dbl(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
+});
+
+export const linkIncidentHasDetectionSignal = defineLink({
+  apiName: "incidentHasDetectionSignal",
+  one: {
+    object: objRansomIncident,
+    metadata: {
+      apiName: "detectionSignals",
+      displayName: "detectionSignals",
+      pluralDisplayName: "detectionSignals",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objDetectionSignal,
+    metadata: {
+      apiName: "incident",
+      displayName: "incident",
+      pluralDisplayName: "incident",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
 });
 
 export const linkIncidentAffectsAsset = defineLink({
@@ -252,9 +334,9 @@ export const linkIncidentAttributedToActor = defineLink({
   one: {
     object: objRansomIncident,
     metadata: {
-      apiName: "attributedActors",
-      displayName: "attributedActors",
-      pluralDisplayName: "attributedActors",
+      apiName: "threatActors",
+      displayName: "threatActors",
+      pluralDisplayName: "threatActors",
       visibility: "NORMAL",
     },
   },
@@ -275,9 +357,9 @@ export const linkIncidentTriggersPlaybook = defineLink({
   one: {
     object: objRansomIncident,
     metadata: {
-      apiName: "triggeredPlaybooks",
-      displayName: "triggeredPlaybooks",
-      pluralDisplayName: "triggeredPlaybooks",
+      apiName: "mitigationPlaybooks",
+      displayName: "mitigationPlaybooks",
+      pluralDisplayName: "mitigationPlaybooks",
       visibility: "NORMAL",
     },
   },
@@ -293,63 +375,86 @@ export const linkIncidentTriggersPlaybook = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkSignalDetectedInIncident = defineLink({
-  apiName: "signalDetectedInIncident",
+export const linkAssetHasRecoveryCheckpoint = defineLink({
+  apiName: "assetHasRecoveryCheckpoint",
   one: {
-    object: objDetectionSignal,
+    object: objAffectedAsset,
     metadata: {
-      apiName: "detectedIncidents",
-      displayName: "detectedIncidents",
-      pluralDisplayName: "detectedIncidents",
+      apiName: "recoveryCheckpoints",
+      displayName: "recoveryCheckpoints",
+      pluralDisplayName: "recoveryCheckpoints",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objRansomIncident,
+    object: objRecoveryCheckpoint,
     metadata: {
-      apiName: "signal",
-      displayName: "signal",
-      pluralDisplayName: "signal",
+      apiName: "asset",
+      displayName: "asset",
+      pluralDisplayName: "asset",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkCheckpointBelongsToIncident = defineLink({
-  apiName: "checkpointBelongsToIncident",
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "ransomwatchIncidentOntologyToRepositoryAnchor",
   one: {
-    object: objRecoveryCheckpoint,
+    object: extRepositoryAnchor as unknown as ObjectType,
     metadata: {
-      apiName: "checkpoints",
-      displayName: "checkpoints",
-      pluralDisplayName: "checkpoints",
+      apiName: "ransomwatchIncidentOntologyGovernedRecords",
+      displayName: "ransomwatchIncidentOntologyGovernedRecords",
+      pluralDisplayName: "ransomwatchIncidentOntologyGovernedRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objRansomIncident,
     metadata: {
-      apiName: "incident",
-      displayName: "incident",
-      pluralDisplayName: "incident",
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "ransomwatchIncidentOntologyToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "ransomwatchIncidentOntologyDomainItems",
+      displayName: "ransomwatchIncidentOntologyDomainItems",
+      pluralDisplayName: "ransomwatchIncidentOntologyDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objRansomIncident,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
 export const actionDeclareRansomIncident = defineCreateObjectAction({
   objectType: objRansomIncident,
   apiName: "declare-ransom-incident",
   displayName: "Declare Ransom Incident",
-  description: "Creates a new RansomIncident record when a ransomware event is confirmed, setting initial severity and detection timestamp.",
+  description: "Formally declares a new ransomware incident, setting severity and initial containment status.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    incidentCode: reqStr(),
-    detectedAt: reqTs(),
+    incidentTitle: reqStr(),
     severityLevel: reqInt(),
+    declaredAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -362,13 +467,13 @@ export const actionEscalateIncidentSeverity = defineCreateObjectAction({
   objectType: objRansomIncident,
   apiName: "escalate-incident-severity",
   displayName: "Escalate Incident Severity",
-  description: "Increases the severityLevel of an existing RansomIncident and optionally notifies relevant response teams.",
+  description: "Increases the severity level of an existing ransom incident and triggers escalation workflows.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    incidentCode: reqStr(),
-    detectedAt: reqTs(),
+    incidentTitle: reqStr(),
     severityLevel: reqInt(),
+    declaredAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -381,13 +486,13 @@ export const actionContainAffectedAsset = defineCreateObjectAction({
   objectType: objAffectedAsset,
   apiName: "contain-affected-asset",
   displayName: "Contain Affected Asset",
-  description: "Marks an AffectedAsset as contained by setting isDecommissioned or applying network isolation flags.",
+  description: "Isolates an affected asset from the network and revokes egress permissions.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    assetHostname: reqStr(),
-    assetIpRange: reqStr(),
-    environmentTier: reqStr(),
+    assetName: reqStr(),
+    assetType: reqStr(),
+    isIsolated: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -400,32 +505,13 @@ export const actionActivateMitigationPlaybook = defineCreateObjectAction({
   objectType: objMitigationPlaybook,
   apiName: "activate-mitigation-playbook",
   displayName: "Activate Mitigation Playbook",
-  description: "Initiates execution of a MitigationPlaybook linked to an active RansomIncident.",
+  description: "Activates a mitigation playbook against an active ransom incident.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    playbookTitle: reqStr(),
-    procedureCount: reqInt(),
-    lastRevisedAt: reqTs(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionVerifyRecoveryCheckpoint = defineCreateObjectAction({
-  objectType: objRecoveryCheckpoint,
-  apiName: "verify-recovery-checkpoint",
-  displayName: "Verify Recovery Checkpoint",
-  description: "Records verification of a RecoveryCheckpoint by updating verifiedAt and verificationScore.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    checkpointName: reqStr(),
-    verifiedAt: reqTs(),
-    verificationScore: reqDbl(),
+    playbookName: reqStr(),
+    isActive: reqBool(),
+    activatedAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -438,13 +524,32 @@ export const actionFlagFalsePositiveSignal = defineCreateObjectAction({
   objectType: objDetectionSignal,
   apiName: "flag-false-positive-signal",
   displayName: "Flag False Positive Signal",
-  description: "Marks a DetectionSignal as isFalsePositive to remove it from active incident correlation.",
+  description: "Marks a detection signal as a false positive and records the justification.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     signalSource: reqStr(),
-    signalType: reqStr(),
-    emittedAt: reqTs(),
+    detectedAt: reqTs(),
+    confidenceScore: reqDbl(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionVerifyRecoveryCheckpoint = defineCreateObjectAction({
+  objectType: objRecoveryCheckpoint,
+  apiName: "verify-recovery-checkpoint",
+  displayName: "Verify Recovery Checkpoint",
+  description: "Verifies a recovery checkpoint confirming data integrity and restoration progress.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    checkpointLabel: reqStr(),
+    isVerified: reqBool(),
+    verifiedAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

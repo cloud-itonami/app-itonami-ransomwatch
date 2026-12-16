@@ -2,7 +2,7 @@
   "actionTypes": {
     "activate-mitigation-playbook": {
       "apiName": "activate-mitigation-playbook",
-      "description": "Initiates execution of a MitigationPlaybook linked to an active RansomIncident.",
+      "description": "Activates a mitigation playbook against an active ransom incident.",
       "displayName": "Activate Mitigation Playbook",
       "operations": [
         {
@@ -11,6 +11,24 @@
         }
       ],
       "parameters": {
+        "activatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ActivatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -36,15 +54,6 @@
           "description": "",
           "displayName": "EntityId",
           "required": true,
-          "typeClasses": []
-        },
-        "estimatedRecoveryHours": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "EstimatedRecoveryHours",
-          "required": false,
           "typeClasses": []
         },
         "executionMode": {
@@ -109,40 +118,49 @@
             }
           }
         },
-        "isAutomated": {
+        "isActive": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsAutomated",
-          "required": false,
-          "typeClasses": []
-        },
-        "lastRevisedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "LastRevisedAt",
+          "displayName": "IsActive",
           "required": true,
           "typeClasses": []
         },
-        "playbookTitle": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PlaybookTitle",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "playbookName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PlaybookName",
           "required": true,
           "typeClasses": []
         },
-        "procedureCount": {
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "stepCount": {
           "dataType": {
             "type": "integer"
           },
           "description": "",
-          "displayName": "ProcedureCount",
-          "required": true,
+          "displayName": "StepCount",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -169,7 +187,7 @@
     },
     "contain-affected-asset": {
       "apiName": "contain-affected-asset",
-      "description": "Marks an AffectedAsset as contained by setting isDecommissioned or applying network isolation flags.",
+      "description": "Isolates an affected asset from the network and revokes egress permissions.",
       "displayName": "Contain Affected Asset",
       "operations": [
         {
@@ -178,22 +196,31 @@
         }
       ],
       "parameters": {
-        "assetHostname": {
+        "assetName": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "AssetHostname",
+          "displayName": "AssetName",
           "required": true,
           "typeClasses": []
         },
-        "assetIpRange": {
+        "assetType": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "AssetIpRange",
+          "displayName": "AssetType",
           "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -220,15 +247,6 @@
           },
           "description": "",
           "displayName": "EntityId",
-          "required": true,
-          "typeClasses": []
-        },
-        "environmentTier": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EnvironmentTier",
           "required": true,
           "typeClasses": []
         },
@@ -294,21 +312,39 @@
             }
           }
         },
-        "isDecommissioned": {
+        "isIsolated": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsDecommissioned",
-          "required": false,
+          "displayName": "IsIsolated",
+          "required": true,
           "typeClasses": []
         },
-        "lastPatchedAt": {
+        "lastKnownHealthyAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "LastPatchedAt",
+          "displayName": "LastKnownHealthyAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -336,7 +372,7 @@
     },
     "declare-ransom-incident": {
       "apiName": "declare-ransom-incident",
-      "description": "Creates a new RansomIncident record when a ransomware event is confirmed, setting initial severity and detection timestamp.",
+      "description": "Formally declares a new ransomware incident, setting severity and initial containment status.",
       "displayName": "Declare Ransom Incident",
       "operations": [
         {
@@ -345,6 +381,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -354,12 +399,12 @@
           "required": true,
           "typeClasses": []
         },
-        "detectedAt": {
+        "declaredAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "DetectedAt",
+          "displayName": "DeclaredAt",
           "required": true,
           "typeClasses": []
         },
@@ -379,6 +424,15 @@
           "description": "",
           "displayName": "EntityId",
           "required": true,
+          "typeClasses": []
+        },
+        "estimatedImpactUsd": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "EstimatedImpactUsd",
+          "required": false,
           "typeClasses": []
         },
         "executionMode": {
@@ -443,12 +497,12 @@
             }
           }
         },
-        "incidentCode": {
+        "incidentTitle": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "IncidentCode",
+          "displayName": "IncidentTitle",
           "required": true,
           "typeClasses": []
         },
@@ -461,12 +515,21 @@
           "required": false,
           "typeClasses": []
         },
-        "ransomDemandAmount": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "RansomDemandAmount",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -503,7 +566,7 @@
     },
     "escalate-incident-severity": {
       "apiName": "escalate-incident-severity",
-      "description": "Increases the severityLevel of an existing RansomIncident and optionally notifies relevant response teams.",
+      "description": "Increases the severity level of an existing ransom incident and triggers escalation workflows.",
       "displayName": "Escalate Incident Severity",
       "operations": [
         {
@@ -512,6 +575,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -521,12 +593,12 @@
           "required": true,
           "typeClasses": []
         },
-        "detectedAt": {
+        "declaredAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "DetectedAt",
+          "displayName": "DeclaredAt",
           "required": true,
           "typeClasses": []
         },
@@ -546,6 +618,15 @@
           "description": "",
           "displayName": "EntityId",
           "required": true,
+          "typeClasses": []
+        },
+        "estimatedImpactUsd": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "EstimatedImpactUsd",
+          "required": false,
           "typeClasses": []
         },
         "executionMode": {
@@ -610,12 +691,12 @@
             }
           }
         },
-        "incidentCode": {
+        "incidentTitle": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "IncidentCode",
+          "displayName": "IncidentTitle",
           "required": true,
           "typeClasses": []
         },
@@ -628,12 +709,21 @@
           "required": false,
           "typeClasses": []
         },
-        "ransomDemandAmount": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "RansomDemandAmount",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -670,7 +760,7 @@
     },
     "flag-false-positive-signal": {
       "apiName": "flag-false-positive-signal",
-      "description": "Marks a DetectionSignal as isFalsePositive to remove it from active incident correlation.",
+      "description": "Marks a detection signal as a false positive and records the justification.",
       "displayName": "Flag False Positive Signal",
       "operations": [
         {
@@ -679,13 +769,22 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "confidenceScore": {
           "dataType": {
             "type": "double"
           },
           "description": "",
           "displayName": "ConfidenceScore",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
         "createdAt": {
@@ -697,21 +796,21 @@
           "required": true,
           "typeClasses": []
         },
+        "detectedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "DetectedAt",
+          "required": true,
+          "typeClasses": []
+        },
         "egressPermitted": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
           "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "emittedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "EmittedAt",
           "required": true,
           "typeClasses": []
         },
@@ -795,6 +894,24 @@
           "required": false,
           "typeClasses": []
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
         "signalSource": {
           "dataType": {
             "type": "string"
@@ -810,7 +927,7 @@
           },
           "description": "",
           "displayName": "SignalType",
-          "required": true,
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -837,7 +954,7 @@
     },
     "verify-recovery-checkpoint": {
       "apiName": "verify-recovery-checkpoint",
-      "description": "Records verification of a RecoveryCheckpoint by updating verifiedAt and verificationScore.",
+      "description": "Verifies a recovery checkpoint confirming data integrity and restoration progress.",
       "displayName": "Verify Recovery Checkpoint",
       "operations": [
         {
@@ -846,12 +963,21 @@
         }
       ],
       "parameters": {
-        "checkpointName": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "CheckpointName",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "checkpointLabel": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CheckpointLabel",
           "required": true,
           "typeClasses": []
         },
@@ -862,6 +988,15 @@
           "description": "",
           "displayName": "CreatedAt",
           "required": true,
+          "typeClasses": []
+        },
+        "dataIntegrityScore": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "DataIntegrityScore",
+          "required": false,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -944,21 +1079,39 @@
             }
           }
         },
-        "isBlocking": {
+        "isVerified": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsBlocking",
-          "required": false,
+          "displayName": "IsVerified",
+          "required": true,
           "typeClasses": []
         },
-        "responsibleTeam": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ResponsibleTeam",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "restorationProgressPct": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "RestorationProgressPct",
           "required": false,
           "typeClasses": []
         },
@@ -980,15 +1133,6 @@
           "required": true,
           "typeClasses": []
         },
-        "verificationScore": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "VerificationScore",
-          "required": true,
-          "typeClasses": []
-        },
         "verifiedAt": {
           "dataType": {
             "type": "timestamp"
@@ -1005,117 +1149,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-ransomwatch under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "AffectedAsset": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1131,13 +1267,21 @@
           "linkTypeRid": "ri.RansomIncident.incident-affects-asset.AffectedAsset",
           "objectTypeApiName": "RansomIncident",
           "status": "ACTIVE"
+        },
+        {
+          "apiName": "recoveryCheckpoints",
+          "cardinality": "MANY",
+          "displayName": "recoveryCheckpoints",
+          "linkTypeRid": "ri.AffectedAsset.asset-has-recovery-checkpoint.RecoveryCheckpoint",
+          "objectTypeApiName": "RecoveryCheckpoint",
+          "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
         "apiName": "AffectedAsset",
         "datasources": [],
-        "description": "A compute, storage, or network asset impacted by a ransomware incident.",
+        "description": "A cloud or on-premises asset impacted by a ransomware incident.",
         "displayName": "Affected Asset",
         "icon": {
           "color": "#2D72D2",
@@ -1147,24 +1291,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "assetHostname": {
+          "assetName": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "AssetHostname",
-            "rid": "ri.AffectedAsset.assetHostname",
+            "displayName": "AssetName",
+            "rid": "ri.AffectedAsset.assetName",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "assetIpRange": {
+          "assetType": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "AssetIpRange",
-            "rid": "ri.AffectedAsset.assetIpRange",
+            "displayName": "AssetType",
+            "rid": "ri.AffectedAsset.assetType",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.AffectedAsset.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1207,18 +1363,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "environmentTier": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "EnvironmentTier",
-            "rid": "ri.AffectedAsset.environmentTier",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1243,24 +1387,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isDecommissioned": {
+          "isIsolated": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsDecommissioned",
-            "rid": "ri.AffectedAsset.isDecommissioned",
+            "displayName": "IsIsolated",
+            "rid": "ri.AffectedAsset.isIsolated",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastPatchedAt": {
+          "lastKnownHealthyAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "LastPatchedAt",
-            "rid": "ri.AffectedAsset.lastPatchedAt",
+            "displayName": "LastKnownHealthyAt",
+            "rid": "ri.AffectedAsset.lastKnownHealthyAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.AffectedAsset.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.AffectedAsset.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1301,7 +1469,7 @@
     "DetectionSignal": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1310,10 +1478,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "detectedIncidents",
-          "cardinality": "MANY",
-          "displayName": "detectedIncidents",
-          "linkTypeRid": "ri.DetectionSignal.signal-detected-in-incident.RansomIncident",
+          "apiName": "incident",
+          "cardinality": "ONE",
+          "displayName": "incident",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.RansomIncident.incident-has-detection-signal.DetectionSignal",
           "objectTypeApiName": "RansomIncident",
           "status": "ACTIVE"
         }
@@ -1322,7 +1491,7 @@
         "aliases": [],
         "apiName": "DetectionSignal",
         "datasources": [],
-        "description": "A telemetry or log event that triggered or contributed to the identification of a ransomware incident.",
+        "description": "A security signal or alert that contributed to or triggered a ransom incident.",
         "displayName": "Detection Signal",
         "icon": {
           "color": "#2D72D2",
@@ -1332,6 +1501,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.DetectionSignal.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "confidenceScore": {
             "dataType": {
               "type": "double"
@@ -1356,24 +1537,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "egressPermitted": {
+          "detectedAt": {
             "dataType": {
-              "type": "boolean"
+              "type": "timestamp"
             },
-            "displayName": "EgressPermitted",
-            "rid": "ri.DetectionSignal.egressPermitted",
+            "displayName": "DetectedAt",
+            "rid": "ri.DetectionSignal.detectedAt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "emittedAt": {
+          "egressPermitted": {
             "dataType": {
-              "type": "timestamp"
+              "type": "boolean"
             },
-            "displayName": "EmittedAt",
-            "rid": "ri.DetectionSignal.emittedAt",
+            "displayName": "EgressPermitted",
+            "rid": "ri.DetectionSignal.egressPermitted",
             "status": {
               "type": "active"
             },
@@ -1422,6 +1603,30 @@
             },
             "displayName": "IsFalsePositive",
             "rid": "ri.DetectionSignal.isFalsePositive",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.DetectionSignal.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.DetectionSignal.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1486,7 +1691,7 @@
     "MitigationPlaybook": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1508,7 +1713,7 @@
         "aliases": [],
         "apiName": "MitigationPlaybook",
         "datasources": [],
-        "description": "A documented response procedure for containing and recovering from a ransomware incident.",
+        "description": "A predefined response playbook activated during a ransomware incident.",
         "displayName": "Mitigation Playbook",
         "icon": {
           "color": "#2D72D2",
@@ -1518,6 +1723,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "activatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ActivatedAt",
+            "rid": "ri.MitigationPlaybook.activatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.MitigationPlaybook.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1554,18 +1783,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "estimatedRecoveryHours": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "EstimatedRecoveryHours",
-            "rid": "ri.MitigationPlaybook.estimatedRecoveryHours",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1590,48 +1807,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isAutomated": {
+          "isActive": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsAutomated",
-            "rid": "ri.MitigationPlaybook.isAutomated",
+            "displayName": "IsActive",
+            "rid": "ri.MitigationPlaybook.isActive",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastRevisedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "LastRevisedAt",
-            "rid": "ri.MitigationPlaybook.lastRevisedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "playbookTitle": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PlaybookTitle",
-            "rid": "ri.MitigationPlaybook.playbookTitle",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.MitigationPlaybook.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "procedureCount": {
+          "playbookName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PlaybookName",
+            "rid": "ri.MitigationPlaybook.playbookName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.MitigationPlaybook.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "stepCount": {
             "dataType": {
               "type": "integer"
             },
-            "displayName": "ProcedureCount",
-            "rid": "ri.MitigationPlaybook.procedureCount",
+            "displayName": "StepCount",
+            "rid": "ri.MitigationPlaybook.stepCount",
             "status": {
               "type": "active"
             },
@@ -1672,7 +1901,7 @@
     "RansomIncident": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1680,6 +1909,14 @@
         }
       },
       "linkTypes": [
+        {
+          "apiName": "detectionSignals",
+          "cardinality": "MANY",
+          "displayName": "detectionSignals",
+          "linkTypeRid": "ri.RansomIncident.incident-has-detection-signal.DetectionSignal",
+          "objectTypeApiName": "DetectionSignal",
+          "status": "ACTIVE"
+        },
         {
           "apiName": "affectedAssets",
           "cardinality": "MANY",
@@ -1689,37 +1926,37 @@
           "status": "ACTIVE"
         },
         {
-          "apiName": "attributedActors",
+          "apiName": "threatActors",
           "cardinality": "MANY",
-          "displayName": "attributedActors",
+          "displayName": "threatActors",
           "linkTypeRid": "ri.RansomIncident.incident-attributed-to-actor.ThreatActor",
           "objectTypeApiName": "ThreatActor",
           "status": "ACTIVE"
         },
         {
-          "apiName": "triggeredPlaybooks",
+          "apiName": "mitigationPlaybooks",
           "cardinality": "MANY",
-          "displayName": "triggeredPlaybooks",
+          "displayName": "mitigationPlaybooks",
           "linkTypeRid": "ri.RansomIncident.incident-triggers-playbook.MitigationPlaybook",
           "objectTypeApiName": "MitigationPlaybook",
           "status": "ACTIVE"
         },
         {
-          "apiName": "signal",
+          "apiName": "repositoryAnchor",
           "cardinality": "ONE",
-          "displayName": "signal",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.DetectionSignal.signal-detected-in-incident.RansomIncident",
-          "objectTypeApiName": "DetectionSignal",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.ransomwatch-incident-ontology-to-repository-anchor.RansomIncident",
+          "objectTypeApiName": "gov.RepositoryAnchor",
           "status": "ACTIVE"
         },
         {
-          "apiName": "incident",
+          "apiName": "canonicalDomain",
           "cardinality": "ONE",
-          "displayName": "incident",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.RecoveryCheckpoint.checkpoint-belongs-to-incident.RansomIncident",
-          "objectTypeApiName": "RecoveryCheckpoint",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.ransomwatch-incident-ontology-to-canonical-parent.RansomIncident",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1727,7 +1964,7 @@
         "aliases": [],
         "apiName": "RansomIncident",
         "datasources": [],
-        "description": "A confirmed ransomware incident affecting one or more assets in the monitored environment.",
+        "description": "A confirmed ransomware incident tracked from initial detection through containment and recovery.",
         "displayName": "Ransom Incident",
         "icon": {
           "color": "#2D72D2",
@@ -1737,6 +1974,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.RansomIncident.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1749,12 +1998,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "detectedAt": {
+          "declaredAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "DetectedAt",
-            "rid": "ri.RansomIncident.detectedAt",
+            "displayName": "DeclaredAt",
+            "rid": "ri.RansomIncident.declaredAt",
             "status": {
               "type": "active"
             },
@@ -1785,6 +2034,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "estimatedImpactUsd": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "EstimatedImpactUsd",
+            "rid": "ri.RansomIncident.estimatedImpactUsd",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1809,12 +2070,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "incidentCode": {
+          "incidentTitle": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "IncidentCode",
-            "rid": "ri.RansomIncident.incidentCode",
+            "displayName": "IncidentTitle",
+            "rid": "ri.RansomIncident.incidentTitle",
             "status": {
               "type": "active"
             },
@@ -1833,12 +2094,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "ransomDemandAmount": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "RansomDemandAmount",
-            "rid": "ri.RansomIncident.ransomDemandAmount",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.RansomIncident.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.RansomIncident.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1891,7 +2164,7 @@
     "RecoveryCheckpoint": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1900,11 +2173,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "checkpoints",
-          "cardinality": "MANY",
-          "displayName": "checkpoints",
-          "linkTypeRid": "ri.RecoveryCheckpoint.checkpoint-belongs-to-incident.RansomIncident",
-          "objectTypeApiName": "RansomIncident",
+          "apiName": "asset",
+          "cardinality": "ONE",
+          "displayName": "asset",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.AffectedAsset.asset-has-recovery-checkpoint.RecoveryCheckpoint",
+          "objectTypeApiName": "AffectedAsset",
           "status": "ACTIVE"
         }
       ],
@@ -1912,7 +2186,7 @@
         "aliases": [],
         "apiName": "RecoveryCheckpoint",
         "datasources": [],
-        "description": "A milestone in the recovery process verifying that an affected asset has been restored to operational state.",
+        "description": "A verified recovery milestone confirming restoration progress for an affected asset or incident.",
         "displayName": "Recovery Checkpoint",
         "icon": {
           "color": "#2D72D2",
@@ -1922,12 +2196,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "checkpointName": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CheckpointName",
-            "rid": "ri.RecoveryCheckpoint.checkpointName",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.RecoveryCheckpoint.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "checkpointLabel": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CheckpointLabel",
+            "rid": "ri.RecoveryCheckpoint.checkpointLabel",
             "status": {
               "type": "active"
             },
@@ -1940,6 +2226,18 @@
             },
             "displayName": "CreatedAt",
             "rid": "ri.RecoveryCheckpoint.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "dataIntegrityScore": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "DataIntegrityScore",
+            "rid": "ri.RecoveryCheckpoint.dataIntegrityScore",
             "status": {
               "type": "active"
             },
@@ -1994,24 +2292,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isBlocking": {
+          "isVerified": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsBlocking",
-            "rid": "ri.RecoveryCheckpoint.isBlocking",
+            "displayName": "IsVerified",
+            "rid": "ri.RecoveryCheckpoint.isVerified",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "responsibleTeam": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ResponsibleTeam",
-            "rid": "ri.RecoveryCheckpoint.responsibleTeam",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.RecoveryCheckpoint.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.RecoveryCheckpoint.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "restorationProgressPct": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "RestorationProgressPct",
+            "rid": "ri.RecoveryCheckpoint.restorationProgressPct",
             "status": {
               "type": "active"
             },
@@ -2042,18 +2364,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "verificationScore": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "VerificationScore",
-            "rid": "ri.RecoveryCheckpoint.verificationScore",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "verifiedAt": {
             "dataType": {
               "type": "timestamp"
@@ -2076,7 +2386,7 @@
     "ThreatActor": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -2098,7 +2408,7 @@
         "aliases": [],
         "apiName": "ThreatActor",
         "datasources": [],
-        "description": "A known or suspected threat actor group or individual responsible for ransomware activity.",
+        "description": "An identified threat actor or ransomware group associated with an incident.",
         "displayName": "Threat Actor",
         "icon": {
           "color": "#2D72D2",
@@ -2126,6 +2436,18 @@
             },
             "displayName": "AttributionConfidence",
             "rid": "ri.ThreatActor.attributionConfidence",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ThreatActor.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -2204,24 +2526,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isActive": {
+          "knownTactics": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsActive",
-            "rid": "ri.ThreatActor.isActive",
+            "displayName": "KnownTactics",
+            "rid": "ri.ThreatActor.knownTactics",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "originRegion": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "OriginRegion",
-            "rid": "ri.ThreatActor.originRegion",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ThreatActor.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ThreatActor.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2258,54 +2592,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "ransomwatchIncidentOntologyGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "ransomwatchIncidentOntologyGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.ransomwatch-incident-ontology-to-repository-anchor.RansomIncident",
+          "objectTypeApiName": "RansomIncident",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "ransomwatchIncidentOntologyDomainItems",
+          "cardinality": "MANY",
+          "displayName": "ransomwatchIncidentOntologyDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.ransomwatch-incident-ontology-to-canonical-parent.RansomIncident",
+          "objectTypeApiName": "RansomIncident",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiRansomwatch",
-    "description": "Ontology for tracking ransomware incidents, affected assets, threat actors, and mitigation workflows within the RansomWatch platform.",
+    "description": "Governed ontology for tracking ransomware incidents, detection signals, affected assets, threat actors, mitigation playbooks, and recovery checkpoints across the Itonami cloud infrastructure.",
     "displayName": "RansomWatch Incident Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-ransomwatch-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

@@ -17,24 +17,33 @@ import type {
 
 export namespace DetectionSignal {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'confidenceScore'
     | 'createdAt'
+    | 'detectedAt'
     | 'egressPermitted'
-    | 'emittedAt'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isFalsePositive'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'signalSource'
     | 'signalType'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly detectedIncidents: RansomIncident.ObjectSet;
+    readonly incident: $SingleLinkAccessor<RansomIncident>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -50,15 +59,15 @@ export namespace DetectionSignal {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'DetectedAt'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly detectedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'EmittedAt'
+     *   display name: 'EgressPermitted'
      */
-    readonly emittedAt: $PropType['timestamp'] | undefined;
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -83,6 +92,18 @@ export namespace DetectionSignal {
      *   display name: 'IsFalsePositive'
      */
     readonly isFalsePositive: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +158,7 @@ export interface DetectionSignal extends $ObjectTypeDefinition {
     strictProps: DetectionSignal.StrictProps;
     requiredProps: 'entityId';
     apiName: 'DetectionSignal';
-    description: 'A telemetry or log event that triggered or contributed to the identification of a ransomware incident.';
+    description: 'A security signal or alert that contributed to or triggered a ransom incident.';
     displayName: 'Detection Signal';
     icon: {
       type: 'blueprint';
@@ -146,18 +167,24 @@ export interface DetectionSignal extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      detectedIncidents: $ObjectMetadata.Link<RansomIncident, true>;
+      incident: $ObjectMetadata.Link<RansomIncident, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -173,15 +200,15 @@ export interface DetectionSignal extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'DetectedAt'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      detectedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EmittedAt'
+       *   display name: 'EgressPermitted'
        */
-      emittedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -206,6 +233,18 @@ export interface DetectionSignal extends $ObjectTypeDefinition {
        *   display name: 'IsFalsePositive'
        */
       isFalsePositive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

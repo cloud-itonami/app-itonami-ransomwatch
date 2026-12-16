@@ -2,6 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { RansomIncident } from './RansomIncident.js';
+import type { RecoveryCheckpoint } from './RecoveryCheckpoint.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,36 +18,45 @@ import type {
 
 export namespace AffectedAsset {
   export type PropertyKeys =
-    | 'assetHostname'
-    | 'assetIpRange'
+    | 'assetName'
+    | 'assetType'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
-    | 'environmentTier'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isDecommissioned'
-    | 'lastPatchedAt'
+    | 'isIsolated'
+    | 'lastKnownHealthyAt'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
     readonly incident: $SingleLinkAccessor<RansomIncident>;
+    readonly recoveryCheckpoints: RecoveryCheckpoint.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AssetHostname'
+     *   display name: 'AssetName'
      */
-    readonly assetHostname: $PropType['string'] | undefined;
+    readonly assetName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'AssetIpRange'
+     *   display name: 'AssetType'
      */
-    readonly assetIpRange: $PropType['string'] | undefined;
+    readonly assetType: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -68,12 +78,6 @@ export namespace AffectedAsset {
     /**
      *   property status: active
      *
-     *   display name: 'EnvironmentTier'
-     */
-    readonly environmentTier: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -86,15 +90,27 @@ export namespace AffectedAsset {
     /**
      *   property status: active
      *
-     *   display name: 'IsDecommissioned'
+     *   display name: 'IsIsolated'
      */
-    readonly isDecommissioned: $PropType['boolean'] | undefined;
+    readonly isIsolated: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastPatchedAt'
+     *   display name: 'LastKnownHealthyAt'
      */
-    readonly lastPatchedAt: $PropType['timestamp'] | undefined;
+    readonly lastKnownHealthyAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +153,7 @@ export interface AffectedAsset extends $ObjectTypeDefinition {
     strictProps: AffectedAsset.StrictProps;
     requiredProps: 'entityId';
     apiName: 'AffectedAsset';
-    description: 'A compute, storage, or network asset impacted by a ransomware incident.';
+    description: 'A cloud or on-premises asset impacted by a ransomware incident.';
     displayName: 'Affected Asset';
     icon: {
       type: 'blueprint';
@@ -146,13 +162,14 @@ export interface AffectedAsset extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       incident: $ObjectMetadata.Link<RansomIncident, false>;
+      recoveryCheckpoints: $ObjectMetadata.Link<RecoveryCheckpoint, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,15 +178,21 @@ export interface AffectedAsset extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AssetHostname'
+       *   display name: 'AssetName'
        */
-      assetHostname: $PropertyDef<'string', 'nullable', 'single'>;
+      assetName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'AssetIpRange'
+       *   display name: 'AssetType'
        */
-      assetIpRange: $PropertyDef<'string', 'nullable', 'single'>;
+      assetType: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,12 +214,6 @@ export interface AffectedAsset extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EnvironmentTier'
-       */
-      environmentTier: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -209,15 +226,27 @@ export interface AffectedAsset extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsDecommissioned'
+       *   display name: 'IsIsolated'
        */
-      isDecommissioned: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isIsolated: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastPatchedAt'
+       *   display name: 'LastKnownHealthyAt'
        */
-      lastPatchedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      lastKnownHealthyAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

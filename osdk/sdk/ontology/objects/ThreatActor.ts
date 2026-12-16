@@ -19,14 +19,16 @@ export namespace ThreatActor {
   export type PropertyKeys =
     | 'actorAlias'
     | 'attributionConfidence'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'firstObservedAt'
     | 'governanceStatus'
-    | 'isActive'
-    | 'originRegion'
+    | 'knownTactics'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
@@ -47,6 +49,12 @@ export namespace ThreatActor {
      *   display name: 'AttributionConfidence'
      */
     readonly attributionConfidence: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -86,15 +94,21 @@ export namespace ThreatActor {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'KnownTactics'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly knownTactics: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OriginRegion'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly originRegion: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +151,7 @@ export interface ThreatActor extends $ObjectTypeDefinition {
     strictProps: ThreatActor.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ThreatActor';
-    description: 'A known or suspected threat actor group or individual responsible for ransomware activity.';
+    description: 'An identified threat actor or ransomware group associated with an incident.';
     displayName: 'Threat Actor';
     icon: {
       type: 'blueprint';
@@ -146,10 +160,10 @@ export interface ThreatActor extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       incident: $ObjectMetadata.Link<RansomIncident, false>;
@@ -170,6 +184,12 @@ export interface ThreatActor extends $ObjectTypeDefinition {
        *   display name: 'AttributionConfidence'
        */
       attributionConfidence: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,15 +229,21 @@ export interface ThreatActor extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'KnownTactics'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      knownTactics: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OriginRegion'
+       *   display name: 'OntologyVerificationState'
        */
-      originRegion: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
