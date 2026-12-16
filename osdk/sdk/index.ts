@@ -14,7 +14,9 @@ export * as $Interfaces from './ontology/interfaces.js';
 export {
   AffectedAsset,
   DetectionSignal,
+  RepositoryAnchor,
   MitigationPlaybook,
+  SekaiShushuDomain,
   RansomIncident,
   RecoveryCheckpoint,
   ThreatActor,

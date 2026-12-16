@@ -17,16 +17,18 @@ import type {
 
 export namespace MitigationPlaybook {
   export type PropertyKeys =
+    | 'activatedAt'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
-    | 'estimatedRecoveryHours'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isAutomated'
-    | 'lastRevisedAt'
-    | 'playbookTitle'
-    | 'procedureCount'
+    | 'isActive'
+    | 'ontologyVerificationState'
+    | 'playbookName'
+    | 'repositoryAnchorId'
+    | 'stepCount'
     | 'updatedAt'
     | 'validationDigest';
 
@@ -35,6 +37,18 @@ export namespace MitigationPlaybook {
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'ActivatedAt'
+     */
+    readonly activatedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -56,12 +70,6 @@ export namespace MitigationPlaybook {
     /**
      *   property status: active
      *
-     *   display name: 'EstimatedRecoveryHours'
-     */
-    readonly estimatedRecoveryHours: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -74,27 +82,33 @@ export namespace MitigationPlaybook {
     /**
      *   property status: active
      *
-     *   display name: 'IsAutomated'
+     *   display name: 'IsActive'
      */
-    readonly isAutomated: $PropType['boolean'] | undefined;
+    readonly isActive: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastRevisedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastRevisedAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PlaybookTitle'
+     *   display name: 'PlaybookName'
      */
-    readonly playbookTitle: $PropType['string'] | undefined;
+    readonly playbookName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProcedureCount'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly procedureCount: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StepCount'
+     */
+    readonly stepCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +151,7 @@ export interface MitigationPlaybook extends $ObjectTypeDefinition {
     strictProps: MitigationPlaybook.StrictProps;
     requiredProps: 'entityId';
     apiName: 'MitigationPlaybook';
-    description: 'A documented response procedure for containing and recovering from a ransomware incident.';
+    description: 'A predefined response playbook activated during a ransomware incident.';
     displayName: 'Mitigation Playbook';
     icon: {
       type: 'blueprint';
@@ -146,10 +160,10 @@ export interface MitigationPlaybook extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       incident: $ObjectMetadata.Link<RansomIncident, false>;
@@ -158,6 +172,18 @@ export interface MitigationPlaybook extends $ObjectTypeDefinition {
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'ActivatedAt'
+       */
+      activatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -179,12 +205,6 @@ export interface MitigationPlaybook extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EstimatedRecoveryHours'
-       */
-      estimatedRecoveryHours: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -197,27 +217,33 @@ export interface MitigationPlaybook extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsAutomated'
+       *   display name: 'IsActive'
        */
-      isAutomated: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastRevisedAt'
+       *   display name: 'OntologyVerificationState'
        */
-      lastRevisedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PlaybookTitle'
+       *   display name: 'PlaybookName'
        */
-      playbookTitle: $PropertyDef<'string', 'nullable', 'single'>;
+      playbookName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProcedureCount'
+       *   display name: 'RepositoryAnchorId'
        */
-      procedureCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StepCount'
+       */
+      stepCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -1,10 +1,10 @@
 {
   "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-ransomwatch-v1",
   "ontologyApiName": "cloudItonamiAppItonamiRansomwatch",
-  "ontologySha256": "6e972733b14db5887ef9b21c79655f89891c8c0fdec92dccfcc6c45e94329901",
-  "ontologyMetadataSha256": "c659a8e7db5153e6d00541315d7c71e1e2b89599f188596b2a3e315c899533de",
-  "sdkTreeSha256": "d88a80f32566a8f452ca04484043043a06f66a289401ca5c77eacfb4b85cfce4",
-  "fileCount": 20,
+  "ontologySha256": "647f107bbe271c9e133f2de5069a5b111d3667c5204fe86150a4b5b6a6d0f618",
+  "ontologyMetadataSha256": "02aab071e818ae9454eb1cc60529e0ddeeaa893cfe23b4580f7b520ba6ee0845",
+  "sdkTreeSha256": "56c769c385ef3f27f3e749638f190362b48ed74150715aef89662304aeda82cb",
+  "fileCount": 22,
   "files": [
     {
       "path": "sdk/OntologyMetadata.ts",
@@ -12,7 +12,7 @@
     },
     {
       "path": "sdk/index.ts",
-      "sha256": "5385154860f6872837d7c874825663f05b9bf25911aeee27b453b9198bca32ff"
+      "sha256": "cf45007449a522f0785f9b0e9fb03aae6f84e3863b5ddcf2049f7d9fa7cbaa74"
     },
     {
       "path": "sdk/ontology/actions.ts",
@@ -20,27 +20,27 @@
     },
     {
       "path": "sdk/ontology/actions/activateMitigationPlaybook.ts",
-      "sha256": "c22ffeb7f508dc8aff36174bee91fda000c8ccd7be3730dd4315f232ce5f9f63"
+      "sha256": "f70bc9f4859419d495d177315749de42ab6b18e82a857f1000aee7424c1207b9"
     },
     {
       "path": "sdk/ontology/actions/containAffectedAsset.ts",
-      "sha256": "067b16b00f26694aaf8f10aaf44daf9273c6b171d4e6a07e9e9648cdcd869f94"
+      "sha256": "3f2938c3dcc8d047c8a3147d5432e2dfe768c31c69d004acae2a737eacacd564"
     },
     {
       "path": "sdk/ontology/actions/declareRansomIncident.ts",
-      "sha256": "b117a8a08fda28be906cfd3d0c6c8a28b8fae2e02a841662b6a1abe9151bade8"
+      "sha256": "bd62bad744989e10bc404c6eca09b187f9d7ff234f4de3c958d2dd18f394d9f7"
     },
     {
       "path": "sdk/ontology/actions/escalateIncidentSeverity.ts",
-      "sha256": "49576d8acfc4eb59c46be50c2a55c4a37b5c1e11f64fae20339b8f0bf1fc18a6"
+      "sha256": "2cff5adfe38e73d01157adadd71925e28e8aeea3a03d22f0f6ac15d4b6d5b474"
     },
     {
       "path": "sdk/ontology/actions/flagFalsePositiveSignal.ts",
-      "sha256": "721df519a672bbac35946abe85115d20612675dc48fdbc04247bcee3ecb66226"
+      "sha256": "775e70bd454f69f1809b1f0834171719e90613ecda243196bdc682563dde9dd5"
     },
     {
       "path": "sdk/ontology/actions/verifyRecoveryCheckpoint.ts",
-      "sha256": "67beb045a8b3715139520f548d2f0f39dd7a7994487f5ae8b5272b2f3d17be95"
+      "sha256": "8270fde3ee68ecb56ad84f770ec61e9716e3ab595a6b3661a01cc7f4bb564b71"
     },
     {
       "path": "sdk/ontology/agents.ts",
@@ -52,35 +52,43 @@
     },
     {
       "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
-      "sha256": "19f90d79c1a013dc692bd57e480a421e830342b7a649cd842473804e6cf4f339"
+      "sha256": "ac53fde8353c9801d02af7d3d3bfeb11ad11ae20d715e847a3bde7fb8a24ea8b"
     },
     {
       "path": "sdk/ontology/objects.ts",
-      "sha256": "7c0443337bc35a3293e21548d8cca1904d6cffd7d84f1cc3a53a4a1469000d69"
+      "sha256": "34a8609f48ca4a2b738e55855947445beb867c8ce233f564d4f65a4f57bc1daf"
     },
     {
       "path": "sdk/ontology/objects/AffectedAsset.ts",
-      "sha256": "fc9fa7893a54358b1ac91ea04ef6bbaaf093cfb90fc3641e86715b275a2f0ed4"
+      "sha256": "61889e3d66ef321cf1b5739014f6fd62f517f9ec4180d84760c908ba009f1a15"
     },
     {
       "path": "sdk/ontology/objects/DetectionSignal.ts",
-      "sha256": "d77010cf516075080d5537a42347260729ece5caa16fa21136cba6675ea411df"
+      "sha256": "bfee21d1abcfac52ec827460e04d0d3a79376cdd092d4c4cb68d14b643833a44"
     },
     {
       "path": "sdk/ontology/objects/MitigationPlaybook.ts",
-      "sha256": "50569811dc02913cad2e0eb68a1c57c8f1fd0996ebefd8f3385eb88010587fad"
+      "sha256": "c66bf1fda9d4cd9d68e7814a7c723e9331a16ce614821d6f3799de5703ec00fb"
     },
     {
       "path": "sdk/ontology/objects/RansomIncident.ts",
-      "sha256": "c6c427503a9058afa050ac9d790df348b4a93ccec4d1dc08bc4df0db37b05900"
+      "sha256": "439a2a74d069ecc3b570849375124eae193815314d2752fdf36086c52ef669c6"
     },
     {
       "path": "sdk/ontology/objects/RecoveryCheckpoint.ts",
-      "sha256": "8ca5ce879b1bda797b653da5b9e4b55200607d3afc05d6c34f20d9ac3e7a44d3"
+      "sha256": "13600cb0083c68d69ab3c17a879c12d09d058967ee06a91c1f23af0bc6f559b0"
+    },
+    {
+      "path": "sdk/ontology/objects/RepositoryAnchor.ts",
+      "sha256": "14953d0b4344466260263a7ad97db444b6ceeca522e33118cb3264732b084702"
+    },
+    {
+      "path": "sdk/ontology/objects/SekaiShushuDomain.ts",
+      "sha256": "e88354ed83b0c110740461ec58b8476dd5e8c87f50d681b91b3ba82fc21a230c"
     },
     {
       "path": "sdk/ontology/objects/ThreatActor.ts",
-      "sha256": "440d99ac5888e3f027196d0f5134ea7a5ac13b38f265dfda568dc7b77dab66c0"
+      "sha256": "4d199697933bf629c26a13802269ebd9fe2328a7af91f8d927d41a28975e9656"
     },
     {
       "path": "sdk/ontology/queries.ts",

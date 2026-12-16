@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { RansomIncident } from './RansomIncident.js';
+import type { AffectedAsset } from './AffectedAsset.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,36 +17,51 @@ import type {
 
 export namespace RecoveryCheckpoint {
   export type PropertyKeys =
-    | 'checkpointName'
+    | 'canonicalTargetId'
+    | 'checkpointLabel'
     | 'createdAt'
+    | 'dataIntegrityScore'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isBlocking'
-    | 'responsibleTeam'
+    | 'isVerified'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'restorationProgressPct'
     | 'updatedAt'
     | 'validationDigest'
-    | 'verificationScore'
     | 'verifiedAt';
 
   export interface Links {
-    readonly checkpoints: RansomIncident.ObjectSet;
+    readonly asset: $SingleLinkAccessor<AffectedAsset>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CheckpointName'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly checkpointName: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CheckpointLabel'
+     */
+    readonly checkpointLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DataIntegrityScore'
+     */
+    readonly dataIntegrityScore: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -74,15 +89,27 @@ export namespace RecoveryCheckpoint {
     /**
      *   property status: active
      *
-     *   display name: 'IsBlocking'
+     *   display name: 'IsVerified'
      */
-    readonly isBlocking: $PropType['boolean'] | undefined;
+    readonly isVerified: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ResponsibleTeam'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly responsibleTeam: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RestorationProgressPct'
+     */
+    readonly restorationProgressPct: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -95,12 +122,6 @@ export namespace RecoveryCheckpoint {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'VerificationScore'
-     */
-    readonly verificationScore: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +158,7 @@ export interface RecoveryCheckpoint extends $ObjectTypeDefinition {
     strictProps: RecoveryCheckpoint.StrictProps;
     requiredProps: 'entityId';
     apiName: 'RecoveryCheckpoint';
-    description: 'A milestone in the recovery process verifying that an affected asset has been restored to operational state.';
+    description: 'A verified recovery milestone confirming restoration progress for an affected asset or incident.';
     displayName: 'Recovery Checkpoint';
     icon: {
       type: 'blueprint';
@@ -146,13 +167,13 @@ export interface RecoveryCheckpoint extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      checkpoints: $ObjectMetadata.Link<RansomIncident, true>;
+      asset: $ObjectMetadata.Link<AffectedAsset, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,15 +182,27 @@ export interface RecoveryCheckpoint extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CheckpointName'
+       *   display name: 'CanonicalTargetId'
        */
-      checkpointName: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CheckpointLabel'
+       */
+      checkpointLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DataIntegrityScore'
+       */
+      dataIntegrityScore: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,15 +230,27 @@ export interface RecoveryCheckpoint extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsBlocking'
+       *   display name: 'IsVerified'
        */
-      isBlocking: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ResponsibleTeam'
+       *   display name: 'OntologyVerificationState'
        */
-      responsibleTeam: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RestorationProgressPct'
+       */
+      restorationProgressPct: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -218,12 +263,6 @@ export interface RecoveryCheckpoint extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'VerificationScore'
-       */
-      verificationScore: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *

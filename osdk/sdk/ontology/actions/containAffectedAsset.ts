@@ -11,16 +11,22 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace containAffectedAsset {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    assetHostname: {
-      displayName: 'AssetHostname';
+    assetName: {
+      displayName: 'AssetName';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    assetIpRange: {
-      displayName: 'AssetIpRange';
+    assetType: {
+      displayName: 'AssetType';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -41,12 +47,6 @@ export namespace containAffectedAsset {
       nullable: false;
       type: 'string';
     };
-    environmentTier: {
-      displayName: 'EnvironmentTier';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
@@ -59,17 +59,29 @@ export namespace containAffectedAsset {
       nullable: false;
       type: 'string';
     };
-    isDecommissioned: {
-      displayName: 'IsDecommissioned';
+    isIsolated: {
+      displayName: 'IsIsolated';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'boolean';
     };
-    lastPatchedAt: {
-      displayName: 'LastPatchedAt';
+    lastKnownHealthyAt: {
+      displayName: 'LastKnownHealthyAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,12 +98,14 @@ export namespace containAffectedAsset {
   };
 
   /**
-   * Marks an AffectedAsset as contained by setting isDecommissioned or applying network isolation flags.
+   * Isolates an affected asset from the network and revokes egress permissions.
    */
   export interface Params {
-    readonly assetHostname: ActionParam.PrimitiveType<'string'>;
+    readonly assetName: ActionParam.PrimitiveType<'string'>;
 
-    readonly assetIpRange: ActionParam.PrimitiveType<'string'>;
+    readonly assetType: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -99,15 +113,17 @@ export namespace containAffectedAsset {
 
     readonly entityId: ActionParam.PrimitiveType<'string'>;
 
-    readonly environmentTier: ActionParam.PrimitiveType<'string'>;
-
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isDecommissioned?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isIsolated: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly lastPatchedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly lastKnownHealthyAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +133,7 @@ export namespace containAffectedAsset {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Marks an AffectedAsset as contained by setting isDecommissioned or applying network isolation flags.
+     * Isolates an affected asset from the network and revokes egress permissions.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: containAffectedAsset.Params,
@@ -132,29 +148,31 @@ export namespace containAffectedAsset {
 }
 
 /**
- * Marks an AffectedAsset as contained by setting isDecommissioned or applying network isolation flags.
+ * Isolates an affected asset from the network and revokes egress permissions.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} assetHostname
- * @param {ActionParam.PrimitiveType<"string">} assetIpRange
+ * @param {ActionParam.PrimitiveType<"string">} assetName
+ * @param {ActionParam.PrimitiveType<"string">} assetType
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
- * @param {ActionParam.PrimitiveType<"string">} environmentTier
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isDecommissioned]
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastPatchedAt]
+ * @param {ActionParam.PrimitiveType<"boolean">} isIsolated
+ * @param {ActionParam.PrimitiveType<"timestamp">} [lastKnownHealthyAt]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface containAffectedAsset extends ActionDefinition<containAffectedAsset.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'containAffectedAsset';
-    description: 'Marks an AffectedAsset as contained by setting isDecommissioned or applying network isolation flags.';
+    description: 'Isolates an affected asset from the network and revokes egress permissions.';
     displayName: 'Contain Affected Asset';
     modifiedEntities: {
       AffectedAsset: {

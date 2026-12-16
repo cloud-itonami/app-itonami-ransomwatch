@@ -11,8 +11,14 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace verifyRecoveryCheckpoint {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    checkpointName: {
-      displayName: 'CheckpointName';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    checkpointLabel: {
+      displayName: 'CheckpointLabel';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -22,6 +28,12 @@ export namespace verifyRecoveryCheckpoint {
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    dataIntegrityScore: {
+      displayName: 'DataIntegrityScore';
+      multiplicity: false;
+      nullable: true;
+      type: 'double';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -47,17 +59,29 @@ export namespace verifyRecoveryCheckpoint {
       nullable: false;
       type: 'string';
     };
-    isBlocking: {
-      displayName: 'IsBlocking';
+    isVerified: {
+      displayName: 'IsVerified';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'boolean';
     };
-    responsibleTeam: {
-      displayName: 'ResponsibleTeam';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    restorationProgressPct: {
+      displayName: 'RestorationProgressPct';
+      multiplicity: false;
+      nullable: true;
+      type: 'double';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -71,12 +95,6 @@ export namespace verifyRecoveryCheckpoint {
       nullable: false;
       type: 'string';
     };
-    verificationScore: {
-      displayName: 'VerificationScore';
-      multiplicity: false;
-      nullable: false;
-      type: 'double';
-    };
     verifiedAt: {
       displayName: 'VerifiedAt';
       multiplicity: false;
@@ -86,12 +104,16 @@ export namespace verifyRecoveryCheckpoint {
   };
 
   /**
-   * Records verification of a RecoveryCheckpoint by updating verifiedAt and verificationScore.
+   * Verifies a recovery checkpoint confirming data integrity and restoration progress.
    */
   export interface Params {
-    readonly checkpointName: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly checkpointLabel: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly dataIntegrityScore?: ActionParam.PrimitiveType<'double'> | null;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -101,15 +123,17 @@ export namespace verifyRecoveryCheckpoint {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isBlocking?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isVerified: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly responsibleTeam?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly restorationProgressPct?: ActionParam.PrimitiveType<'double'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
-
-    readonly verificationScore: ActionParam.PrimitiveType<'double'>;
 
     readonly verifiedAt: ActionParam.PrimitiveType<'timestamp'>;
   }
@@ -117,7 +141,7 @@ export namespace verifyRecoveryCheckpoint {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Records verification of a RecoveryCheckpoint by updating verifiedAt and verificationScore.
+     * Verifies a recovery checkpoint confirming data integrity and restoration progress.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: verifyRecoveryCheckpoint.Params,
@@ -132,29 +156,32 @@ export namespace verifyRecoveryCheckpoint {
 }
 
 /**
- * Records verification of a RecoveryCheckpoint by updating verifiedAt and verificationScore.
+ * Verifies a recovery checkpoint confirming data integrity and restoration progress.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} checkpointName
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} checkpointLabel
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"double">} [dataIntegrityScore]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isBlocking]
- * @param {ActionParam.PrimitiveType<"string">} [responsibleTeam]
+ * @param {ActionParam.PrimitiveType<"boolean">} isVerified
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"double">} [restorationProgressPct]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"double">} verificationScore
  * @param {ActionParam.PrimitiveType<"timestamp">} verifiedAt
  */
 export interface verifyRecoveryCheckpoint extends ActionDefinition<verifyRecoveryCheckpoint.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'verifyRecoveryCheckpoint';
-    description: 'Records verification of a RecoveryCheckpoint by updating verifiedAt and verificationScore.';
+    description: 'Verifies a recovery checkpoint confirming data integrity and restoration progress.';
     displayName: 'Verify Recovery Checkpoint';
     modifiedEntities: {
       RecoveryCheckpoint: {
